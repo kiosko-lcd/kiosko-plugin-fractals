@@ -413,7 +413,7 @@ export const coral = defineInterlude({
 export default definePlugin({
   id: 'fractals',
   name: { en: 'Fractals', es: 'Fractales', de: 'Fraktale', 'zh-Hans': '分形', 'zh-Hant': '碎形' },
-  version: '0.2.1',
+  version: '0.2.3',
   description: {
     en: 'Generative fractal interludes in your theme’s colours: a fractal flame that develops like a photo, a morphing Julia set, a dive into the Mandelbrot set, a meadow of Barnsley ferns and growing coral.',
     es: 'Interludios de fractales generativos con los colores de tu tema: una llama fractal que se revela como una foto, un conjunto de Julia que se transforma, una inmersión en el conjunto de Mandelbrot, un prado de helechos de Barnsley y coral que crece.',
