@@ -36,7 +36,9 @@ function coverage(data: Uint8ClampedArray, bgHex: string) {
   const n = data.length / 4;
   for (let p = 0; p < data.length; p += 4) {
     const d = Math.abs(data[p]! - bg[0]) + Math.abs(data[p + 1]! - bg[1]) + Math.abs(data[p + 2]! - bg[2]);
-    if (d > 24) lit++;
+    if (d <= 24) continue;
+    lit++;
+    // Burnt out: drawn pixels at pure white or black (the background is never counted: `ink`'s is pure white).
     if ((data[p]! > 250 && data[p + 1]! > 250 && data[p + 2]! > 250) || (data[p]! < 4 && data[p + 1]! < 4 && data[p + 2]! < 4)) clipped++;
   }
   return { lit: lit / n, clipped: clipped / n };
@@ -60,8 +62,11 @@ test('the same slot gives the same flame; another slot, another one', () => {
 test('the palette comes from the theme: its accent first, and differs between slots', () => {
   for (const theme of THEMES) {
     const p = themePalette(theme, rng(1));
-    assert.deepEqual(p.stops[0], parseHex(theme.colors.accent));
-    assert.equal(p.light, theme.id === 'paper');
+    if (theme.id === 'ink') {
+      // One colour on white (e-ink): greys between them, never solid ink.
+      assert.ok(p.stops.every(([r, g, b]) => r === g && g === b && r > 40 && r < 215), JSON.stringify(p.stops));
+    } else assert.deepEqual(p.stops[0], parseHex(theme.colors.accent));
+    assert.equal(p.light, theme.id === 'paper' || theme.id === 'ink');
     assert.equal(p.lut.length, 1024 * 3);
   }
   const midnight = themeById('midnight');
